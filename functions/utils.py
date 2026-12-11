@@ -18,5 +18,6 @@ def handle_date(dataset):
     dataset["date"] = pd.to_datetime(dataset["date"])
     dataset["month"] = dataset["date"].dt.month
     dataset["year"] = dataset["date"].dt.year
+    dataset["day_of_year"] = dataset["date"].dt.dayofyear
     dataset = dataset.drop(columns=["date"])
     return dataset
