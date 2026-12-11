@@ -8,6 +8,10 @@ def clean_data(dataset):
     dataset = dataset.drop(columns=["Unnamed: 0", "state_holiday"])
     return dataset
 
+def change_date_format(dataset):
+    dataset["date"] = pd.to_datetime(dataset["date"])
+    return dataset
+
 
 def handle_date(dataset):
     dataset["date"] = pd.to_datetime(dataset["date"])
