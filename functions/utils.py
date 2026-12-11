@@ -5,11 +5,12 @@ from sklearn.model_selection import train_test_split
 
 
 def clean_data(dataset):
-    dataset = dataset.drop(columns=["Unnamed: 0", "state_holiday"])
+    dataset = dataset.drop(columns=[dataset.columns[0], "state_holiday"])
     return dataset
 
 def change_date_format(dataset):
-    dataset["date"] = pd.to_datetime(dataset["date"])
+    dataset["date"] = pd.to_datetime(dataset["date"], format="mixed", dayfirst=True, errors="coerce")
+    #dataset["date"] = dataset["date"].dt.strftime("%d/%m/%Y")
     return dataset
 
 
