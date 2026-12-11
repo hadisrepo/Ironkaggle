@@ -3,6 +3,15 @@ import numpy as np
 import matplotlib.pyplot as plt 
 from sklearn.model_selection import train_test_split
 
+
 def clean_data(dataset):
-    dataset = dataset.drop(columns=["Unnamed: 0", "state_holiday", "date"])
+    dataset = dataset.drop(columns=["Unnamed: 0", "state_holiday"])
+    return dataset
+
+
+def handle_date(dataset):
+    dataset["date"] = pd.to_datetime(dataset["date"])
+    dataset["month"] = dataset["date"].dt.month
+    dataset["year"] = dataset["date"].dt.year
+    dataset = dataset.drop(columns=["date"])
     return dataset
